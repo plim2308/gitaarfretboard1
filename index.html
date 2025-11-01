@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Random Paar Generator</title>
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    text-align: center;
+    padding: 50px;
+    background: #f8fafc;
+    color: #333;
+  }
+  #pair {
+    font-size: 3rem;
+    margin: 30px 0;
+    font-weight: bold;
+  }
+  #history {
+    margin-top: 20px;
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  #history h3 {
+    margin-top: 0;
+    text-align: center;
+    font-size: 1rem;
+    color: #555;
+  }
+  #list {
+    list-style: none;
+    padding-left: 0;
+    font-family: monospace;
+    font-size: 1.2rem;
+  }
+  #list li {
+    padding: 4px 0;
+    border-bottom: 1px solid #eee;
+  }
+  button {
+    margin-top: 10px;
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+  }
+  button:hover {
+    background: #dc2626;
+  }
+  small {
+    color: #777;
+  }
+</style>
+</head>
+<body>
+  <h1>Random Paar Generator</h1>
+  <div id="pair">Druk op Enter</div>
+  <small>(eerste getal 1–6, tweede 0–13)</small>
+
+  <div id="history">
+    <h3>Geschiedenis</h3>
+    <ul id="list"></ul>
+    <button id="resetBtn">Reset</button>
+  </div>
+
+<script>
+function generatePair() {
+  const a = Math.floor(Math.random() * 6) + 1; // 1–6
+  const b = Math.floor(Math.random() * 14);    // 0–13
+  const pair = `${a} - ${b}`;
+  document.getElementById("pair").textContent = pair;
+
+  const list = document.getElementById("list");
+  const li = document.createElement("li");
+  li.textContent = pair;
+  list.prepend(li); // nieuwste bovenaan
+}
+
+function resetHistory() {
+  document.getElementById("list").innerHTML = "";
+  document.getElementById("pair").textContent = "Druk op Enter";
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    generatePair();
+  }
+});
+
+document.getElementById("resetBtn").addEventListener("click", resetHistory);
+</script>
+</body>
+</html>
